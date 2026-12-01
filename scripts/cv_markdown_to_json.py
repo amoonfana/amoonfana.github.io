@@ -249,7 +249,7 @@ def parse_skills(skills_text):
     return skills_entries
 
 def parse_publications(pub_dir):
-    """Parse publications from the _publications directory."""
+    """Parse publications from the _publication directory."""
     publications = []
     
     if not os.path.exists(pub_dir):
@@ -370,7 +370,8 @@ def create_cv_json(md_file, config_file, repo_root, output_file):
     sections = parse_markdown_cv(md_file)
     
     # Parse config file
-    config = parse_config(config_file)
+    config = parse_config(config_file or os.path.join(repo_root, "_config.yml"))
+    collections_dir = os.path.join(repo_root, config.get("collections_dir", ""))
     
     # Extract author information
     author_info = extract_author_info(config)
@@ -387,16 +388,16 @@ def create_cv_json(md_file, config_file, repo_root, output_file):
     }
     
     # Add publications
-    cv_json["publications"] = parse_publications(os.path.join(repo_root, "_publications"))
+    cv_json["publications"] = parse_publications(os.path.join(collections_dir, "_publication"))
     
     # Add talks
-    cv_json["presentations"] = parse_talks(os.path.join(repo_root, "_talks"))
+    cv_json["presentations"] = parse_talks(os.path.join(collections_dir, "_talks"))
     
     # Add teaching
-    cv_json["teaching"] = parse_teaching(os.path.join(repo_root, "_teaching"))
+    cv_json["teaching"] = parse_teaching(os.path.join(collections_dir, "_teaching"))
     
     # Add portfolio
-    cv_json["portfolio"] = parse_portfolio(os.path.join(repo_root, "_portfolio"))
+    cv_json["portfolio"] = parse_portfolio(os.path.join(collections_dir, "_portfolio"))
     
     # Extract languages and interests from config if available
     if 'languages' in config:

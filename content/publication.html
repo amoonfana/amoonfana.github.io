@@ -1,0 +1,50 @@
+---
+layout: archive
+title: "Publication"
+permalink: /publication/
+author_profile: true
+---
+
+<!-- {% if site.author.googlescholar %}
+  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
+{% endif %} -->
+
+{% include base_path %}
+
+<!-- New style rendering if publication categories are defined -->
+<!-- {% if site.publication_category %}
+  {% for category in site.publication_category  %}
+    {% assign title_shown = false %}
+    {% for post in site.publications reversed %}
+      {% if post.category != category[0] %}
+        {% continue %}
+      {% endif %}
+      {% unless title_shown %}
+        <h2>{{ category[1].title }}</h2><hr />
+        {% assign title_shown = true %}
+      {% endunless %}
+      {% include archive-publication.html %}
+    {% endfor %}
+  {% endfor %}
+{% else %}
+  {% for post in site.publications reversed %}
+    {% include archive-publication.html %}
+  {% endfor %}
+{% endif %} -->
+
+{% assign pubs_by_year = site.publication | sort: "date" | reverse | group_by_exp:"post", "post.date | date: '%Y'" %}
+{% for year in pubs_by_year %}
+  {% assign paper_count = year.items.size %}
+  <details class="publication-year"{% if forloop.first %} open{% endif %}>
+    <summary class="publication-year__summary">
+      <span class="publication-year__label">{{ year.name }}</span>
+      <span class="publication-year__count">{{ paper_count }} paper{% unless paper_count == 1 %}s{% endunless %}</span>
+      <span class="publication-year__icon" aria-hidden="true"></span>
+    </summary>
+    <div class="pubs-by-year">
+      {% for post in year.items %}
+        {% include archive-publication.html post=post %}
+      {% endfor %}
+    </div>
+  </details>
+{% endfor %}

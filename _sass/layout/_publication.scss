@@ -1,3 +1,86 @@
+.publication-year {
+  margin-bottom: 0.7rem;
+
+  .pubs-by-year {
+    padding-top: 0.7rem;
+  }
+
+  .pub-card:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.publication-year__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3rem;
+  padding: 0.55rem 0.85rem;
+  list-style: none;
+  border: 1px solid rgba(126, 196, 227, 0.45);
+  border-radius: 10px;
+  background-color: rgba(126, 196, 227, 0.1);
+  color: var(--global-text-color);
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover,
+  .publication-year[open] > & {
+    background-color: rgba(126, 196, 227, 0.2);
+    border-color: #7ec4e3;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+.publication-year__label {
+  margin-right: auto;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.publication-year__count {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.publication-year__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border: 1px solid rgba(126, 196, 227, 0.7);
+  border-radius: 50%;
+
+  &::before,
+  &::after {
+    content: "";
+    grid-area: 1 / 1;
+  }
+
+  &::before {
+    width: 0.55rem;
+    border-top: 2px solid currentColor;
+  }
+
+  &::after {
+    height: 0.55rem;
+    border-left: 2px solid currentColor;
+  }
+
+  .publication-year[open] &::after {
+    display: none;
+  }
+}
+
 .pub-card {
   background: #f7fbff;
   border-radius: 10px;

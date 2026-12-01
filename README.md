@@ -15,6 +15,15 @@
 
 See more info at https://academicpages.github.io/
 
+## Editing the personal website
+
+| Page | Page text and layout | Individual entries |
+| --- | --- | --- |
+| Homepage | [homepage.md](content/homepage.md) | Publication, teaching, and supervision entries are drawn from the same folders below. |
+| Publication | [publication.html](content/publication.html) | [_publication](content/_publication/) |
+| Teaching | [teaching.html](content/teaching.html) | [_teaching](content/_teaching/) |
+| Supervision | [supervision.html](content/supervision.html) | [_supervision](content/_supervision/) |
+
 ## Running locally
 
 When you are initially working on your website, it is very useful to be able to preview the changes locally before pushing them to GitHub. To work locally you will need to:

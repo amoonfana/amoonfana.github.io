@@ -1,0 +1,19 @@
+{% assign publication = include.publication %}
+{% assign paper_url = publication.paperurl | strip %}
+{% assign slides_url = publication.slidesurl | strip %}
+{% assign bibtex_url = publication.bibtexurl | strip %}
+
+<p{% if include.detail %} style="font-size: smaller"{% endif %}>
+  {% if include.detail %}<strong>Recommended citation</strong>{% else %}Recommended citation{% endif %}:
+  {% include publication-citation.html publication=publication %}
+  {% unless paper_url == empty and slides_url == empty and bibtex_url == empty %}<br />{% endunless %}
+  {% unless paper_url == empty %}
+    <a href="{{ paper_url | escape_once }}">{% if include.detail %}<i class="fa fa-file-pdf"></i> Paper{% else %}Download Paper{% endif %}</a>
+  {% endunless %}
+  {% unless slides_url == empty %}
+    {% unless paper_url == empty %} | {% endunless %}<a href="{{ slides_url | escape_once }}">Download Slides</a>
+  {% endunless %}
+  {% unless bibtex_url == empty %}
+    {% if paper_url != empty or slides_url != empty %} | {% endif %}<a href="{{ bibtex_url | escape_once }}">Download Bibtex</a>
+  {% endunless %}
+</p>

@@ -103,9 +103,9 @@ for row, item in talks.iterrows():
     md_filename = os.path.basename(md_filename)
     #print(md)
     
-    with open("../_talks/" + md_filename, 'w') as f:
+    with open("../content/_talks/" + md_filename, 'w') as f:
         f.write(md)
 
 
-# These files are in the talks directory, one directory below where we're working from.
+# Generated files are in content/_talks at the repository root.
 

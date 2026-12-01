@@ -3,6 +3,8 @@ layout: compress
 ---
 
 {% include base_path %}
+{% assign visitor_counter_id = page.visitor_counter_id | default: false %}
+{% if page.url != "/" %}{% assign visitor_counter_id = false %}{% endif %}
 
 <!doctype html>
 <html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
@@ -11,7 +13,7 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body>
+  <body{% if visitor_counter_id %} class="homepage-visitor-footer"{% endif %}>
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}
@@ -19,9 +21,14 @@ layout: compress
     {{ content }}
 
     <div class="page__footer">
-      <footer>
+      <footer{% if visitor_counter_id %} class="page__footer-home"{% endif %}>
+        {% if visitor_counter_id %}<div class="page__footer-site-info">{% endif %}
         {% include footer/custom.html %}
         {% include footer.html %}
+        {% if visitor_counter_id %}
+          </div>
+          {% include homepage-visitors.html counter_id=visitor_counter_id %}
+        {% endif %}
       </footer>
     </div>
 

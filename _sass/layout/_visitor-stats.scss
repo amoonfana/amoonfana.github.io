@@ -1,0 +1,130 @@
+body.homepage-visitor-footer {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  padding-bottom: 0;
+  // The theme script adds inline spacing for its absolutely positioned footer.
+  margin-bottom: 0 !important;
+
+  .page__footer {
+    position: static;
+    margin-top: auto;
+  }
+}
+
+.page__footer-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  align-items: start;
+  gap: 0.9rem 1.75rem;
+}
+
+.page__footer-site-info {
+  padding-top: 0.55rem;
+
+  > a {
+    color: var(--global-text-color);
+    font-weight: 600;
+  }
+
+  .page__footer-copyright {
+    margin-top: 0.35rem;
+  }
+}
+
+.visitor-stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 9.5rem);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(126, 196, 227, 0.45);
+  border-radius: 0.75rem;
+  background: rgba(126, 196, 227, 0.1);
+  color: var(--global-text-color);
+
+  h2 {
+    margin: 0;
+    font-size: 1rem;
+  }
+}
+
+.visitor-stats__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0.4rem 0 0.3rem;
+
+  > div {
+    min-width: 0;
+  }
+
+  dt {
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+
+  dd {
+    margin: 0.15rem 0 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+}
+
+.visitor-stats__note {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.visitor-stats__map {
+  display: grid;
+  place-items: center;
+  min-height: 5.25rem;
+  aspect-ratio: 300 / 181;
+  padding: 0.25rem;
+  overflow: hidden;
+  border: 1px solid var(--global-border-color);
+  border-radius: 0.5rem;
+  background: var(--global-bg-color);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.visitor-stats__empty {
+  padding: 0.3rem;
+  text-align: center;
+
+  i {
+    color: var(--global-link-color);
+    font-size: 1.15rem;
+  }
+
+  p {
+    margin: 0.2rem 0 0;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 740px) {
+  .page__footer-home {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .visitor-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visitor-stats__map {
+    justify-self: center;
+    width: 100%;
+    max-width: 13rem;
+  }
+}

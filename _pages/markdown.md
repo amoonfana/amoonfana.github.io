@@ -13,13 +13,15 @@ redirect_from:
 
 * Basic config options: _config.yml
 * Top navigation bar config: _data/navigation.yml
-* Single pages: _pages/
-* Collections of pages are .md or .html files in:
-  * _publications/
-  * _portfolio/
-  * _posts/
-  * _teaching/
-  * _talks/
+* Edit the main pages in `content/`.
+* Edit other standalone pages in `_pages/`.
+* Each collection has its own directory for `.md` and `.html` files.
+  * `content/_publication/`
+  * `content/_portfolio/`
+  * `content/_posts/`
+  * `content/_teaching/`
+  * `content/_supervision/`
+  * `content/_talks/`
 * Footer: _includes/footer.html
 * Static files (like PDFs): /files/
 * Profile image (can set in _config.yml): images/profile.png
@@ -61,7 +63,7 @@ $$
 
 The default delimiters of `$$...$$` and `\\[...\\]` are supported for displayed mathematics, while `\\(...\\)` should be used for in-line mathematics (ex., \\(a^2 + b^2 = c^2\\))
 
-**Note** that since Academic Pages uses Markdown which cases some interference with MathJax and LaTeX for escaping characters and new lines, although [some workarounds exist](https://math.codidact.com/posts/278763/278772#answer-278772). In some cases, such as when you are including MathJax in a `citation` field for publications, it may be necessary to use `\(...\)` for inline delineation.
+Markdown escaping can affect MathJax and LaTeX. When writing inline math in a publication excerpt, use `\(...\)` if dollar-sign delimiters cause problems. [MathJax escaping examples](https://math.codidact.com/posts/278763/278772#answer-278772)
 
 ## Markdown guide
 

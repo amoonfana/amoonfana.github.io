@@ -1,0 +1,24 @@
+<section id="visitors" class="visitor-stats" aria-labelledby="visitor-stats-title"
+  data-visitor-stats data-counter-id="{{ include.counter_id | escape }}">
+  <div class="visitor-stats__summary">
+    <h2 id="visitor-stats-title">Visitor Statistics</h2>
+    <dl class="visitor-stats__metrics" aria-live="polite">
+      <div>
+        <dt>30-day visitors</dt>
+        <dd data-recent-visitors>—</dd>
+      </div>
+      <div>
+        <dt>Total page views</dt>
+        <dd data-total-views>—</dd>
+      </div>
+    </dl>
+    <p class="visitor-stats__note">Visitors are counted once per day.</p>
+  </div>
+  <div class="visitor-stats__map" data-visitor-map>
+    <div class="visitor-stats__empty" data-map-placeholder>
+      <i class="fa fa-globe" aria-hidden="true"></i>
+      <p role="status" data-map-status>Visitor statistics require JavaScript.</p>
+    </div>
+  </div>
+</section>
+<script src="{{ '/assets/js/homepage-visitors.js' | relative_url }}" defer></script>

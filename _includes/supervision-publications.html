@@ -1,0 +1,35 @@
+{%- assign student_name = include.student | strip | downcase -%}
+{%- capture publication_items -%}
+  {%- for publication in site.publication reversed -%}
+    {%- comment -%}Keep the separators as separate tokens to preserve the original author list.{%- endcomment -%}
+    {%- assign author_parts = publication.authors | replace: " and ", "| and |" | replace: ",", "|,|" | split: "|" -%}
+    {%- assign has_student_author = false -%}
+    {%- capture formatted_authors -%}
+      {%- for part in author_parts -%}
+        {%- assign author_name = part | remove: "*" | remove: "†" | remove: "‡" | strip | downcase -%}
+        {%- if author_name == student_name -%}
+          {%- assign has_student_author = true -%}
+          <strong>{{ part | escape_once }}</strong>
+        {%- else -%}
+          {{- part | escape_once -}}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+
+    {%- if has_student_author -%}
+      {%- assign title = publication.title | markdownify | remove: "<p>" | remove: "</p>" | strip -%}
+      {%- assign venue = publication.venue | strip -%}
+      {%- assign details = publication.no_info | strip -%}
+      <li>
+        {{ formatted_authors }},
+        <a href="{{ publication.url | relative_url }}">{{ title }}</a>,
+        {% unless venue == empty %}<em>{{ venue | escape_once }}</em>,{% endunless %}
+        {{ publication.date | date: "%Y" }}{% unless details == empty %}, {{ details | escape_once }}{% endunless %}.
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture %}
+<p><strong>Publication under Supervision</strong></p>
+{% unless publication_items == empty %}
+  <ul>{{ publication_items }}</ul>
+{% endunless %}

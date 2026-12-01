@@ -1,0 +1,9 @@
+{%- assign publication = include.publication -%}
+{%- assign authors = publication.authors | strip_html | strip -%}
+{%- assign title = publication.title | strip_html | strip -%}
+{%- assign venue = publication.venue | strip_html | strip -%}
+{%- assign details = publication.no_info | strip_html | strip -%}
+{%- unless authors == empty %}{{ authors | escape_once }}, {% endunless -%}
+&quot;{{ title | escape_once }},&quot;
+{% unless venue == empty %}{{ venue | escape_once }}, {% endunless -%}
+{{ publication.date | date: "%Y" }}{% unless details == empty %}, {{ details | escape_once }}{% endunless %}.

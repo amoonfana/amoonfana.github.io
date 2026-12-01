@@ -30,7 +30,7 @@ publist = {
         "file" : "proceedings.bib",
         "venuekey": "booktitle",
         "venue-pretext": "In the proceedings of ",
-        "collection" : {"name":"publications",
+        "collection" : {"name":"publication",
                         "permalink":"/publication/"}
         
     },
@@ -38,7 +38,7 @@ publist = {
         "file": "pubs.bib",
         "venuekey" : "journal",
         "venue-pretext" : "",
-        "collection" : {"name":"publications",
+        "collection" : {"name":"publication",
                         "permalink":"/publication/"}
     } 
 }
@@ -95,22 +95,22 @@ for pubsource in publist:
             md_filename = (str(pub_date) + "-" + url_slug + ".md").replace("--","-")
             html_filename = (str(pub_date) + "-" + url_slug).replace("--","-")
 
-            #Build Citation from text
-            citation = ""
-
-            #citation authors - todo - add highlighting for primary author?
-            for author in bibdata.entries[bib_id].persons["author"]:
-                citation = citation+" "+author.first_names[0]+" "+author.last_names[0]+", "
-
-            #citation title
-            citation = citation + "\"" + html_escape(b["title"].replace("{", "").replace("}","").replace("\\","")) + ".\""
-
-            #add venue logic depending on citation type
+            authors = ", ".join(
+                " ".join(
+                    author.first_names + author.middle_names + author.prelast_names
+                    + author.last_names + author.lineage_names
+                )
+                for author in bibdata.entries[bib_id].persons.get("author", [])
+            )
             venue = publist[pubsource]["venue-pretext"]+b[publist[pubsource]["venuekey"]].replace("{", "").replace("}","").replace("\\","")
 
-            citation = citation + " " + html_escape(venue)
-            citation = citation + ", " + pub_year + "."
-
+            details = b.get("volume", "")
+            issue = b.get("number", "")
+            pages = b.get("pages", "").replace("--", "-")
+            if issue:
+                details = f"{details}({issue})" if details else issue
+            if pages:
+                details = f"{details}: {pages}" if details else pages
             
             ## YAML variables
             md = "---\ntitle: \""   + html_escape(b["title"].replace("{", "").replace("}","").replace("\\","")) + '"\n'
@@ -128,14 +128,16 @@ for pubsource in publist:
             md += "\ndate: " + str(pub_date) 
 
             md += "\nvenue: '" + html_escape(venue) + "'"
+            if authors:
+                md += "\nauthors: '" + html_escape(authors) + "'"
+            if details:
+                md += "\nno_info: '" + html_escape(details) + "'"
             
             url = False
             if "url" in b.keys():
                 if len(str(b["url"])) > 5:
                     md += "\npaperurl: '" + b["url"] + "'"
                     url = True
-
-            md += "\ncitation: '" + html_escape(citation) + "'"
 
             md += "\n---"
 
@@ -151,7 +153,7 @@ for pubsource in publist:
 
             md_filename = os.path.basename(md_filename)
 
-            with open("../_publications/" + md_filename, 'w', encoding="utf-8") as f:
+            with open("../content/_publication/" + md_filename, 'w', encoding="utf-8") as f:
                 f.write(md)
             print(f'SUCESSFULLY PARSED {bib_id}: \"', b["title"][:60],"..."*(len(b['title'])>60),"\"")
         # field may not exist for a reference
